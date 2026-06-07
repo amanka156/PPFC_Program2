@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 6.3 - Багатовимірні масиви | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 6.3</h1>
+<p style="color:var(--text-muted)">Багатовимірні масиви</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Як оголосити матрицю 5x5?", "options": ["int arr[5,5]", "int arr[5][5]", "int arr(5,5)", "int arr{{5,5}}"], "correct": 1, "explanation": "int arr[5][5] - двовимірний масив."}, {"question": "Як передати 2D масив у функцію?", "options": ["int arr[][]", "int arr[][N]", "int** arr", "Все крім першого"], "correct": 3, "explanation": "Треба вказати другий розмір: arr[][N]."}, {"question": "Що таке транспонування?", "options": ["Дзеркальне відображення", "Обмін рядків і стовпців", "Поворот", "Сортування"], "correct": 1, "explanation": "Транспонування: рядки стають стовпцями."}, {"question": "Як знайти суму побічної діагоналі?", "options": ["arr[i][i]", "arr[i][n-1-i]", "arr[n-i][i]", "arr[n-i][n-i]"], "correct": 1, "explanation": "arr[i][n-1-i] для побічної діагоналі."}, {"question": "Чому треба вказувати другий розмір 2D масиву?", "options": ["Для краси", "Для обчислення зміщення", "Обов'язково", "Не обов'язково"], "correct": 1, "explanation": "Компілятору потрібен другий розмір для обчислення адреси."}, {"question": "Скільки байтів займає int[3][4]?", "options": ["7", "12", "48", "24"], "correct": 2, "explanation": "3*4*4 = 48 байт (int = 4 байти)."}, {"question": "Що таке зубчастий масив?", "options": ["Масив масивів різної довжини", "Трикутний масив", "Масив вказівників", "Все"], "correct": 3, "explanation": "Зубчастий масив - масив вказівників на рядки різної довжини."}, {"question": "Як ініціалізувати 2D масив?", "options": ["{{1,2},{3,4}}", "{1,2,3,4}", "[[1,2],[3,4]]", "(1,2),(3,4)"], "correct": 0, "explanation": "{{1,2},{3,4}} для 2D масиву."}, {"question": "Що таке діагональ матриці?", "options": ["Рядок", "Елементи з однаковими індексами", "Стовпець", "Кут"], "correct": 1, "explanation": "Діагональ: елементи де i == j."}, {"question": "Як обнулити матрицю?", "options": ["for цикл", "memset(arr, 0, sizeof(arr))", "={0}", "Все"], "correct": 3, "explanation": "for, memset або ініціалізація."}, {"question": "Що таке одинична матриця?", "options": ["Всі 1", "Діагональ 1, решта 0", "Всі 0", "Діагональ 0"], "correct": 1, "explanation": "Одинична: діагональ = 1, інше = 0."}, {"question": "Як помножити дві матриці?", "options": ["Поелементно", "Рядок на стовпець", "Сума", "Різниця"], "correct": 1, "explanation": "Множення: рядок першої на стовпець другої."}, {"question": "Складість множення матриць NxN?", "options": ["O(n²)", "O(n³)", "O(n log n)", "O(n)"], "correct": 1, "explanation": "Класичне множення O(n³)."}, {"question": "Що таке симетрична матриця?", "options": ["arr[i][j] == arr[j][i]", "Всі елементи однакові", "Діагональна", "Одинична"], "correct": 0, "explanation": "Симетрична: arr[i][j] = arr[j][i]."}, {"question": "Як вивести матрицю?", "options": ["Один цикл", "Два вкладені цикли", "Три цикли", "Рекурсія"], "correct": 1, "explanation": "Два вкладені цикли: зовнішній для рядків, внутрішній для стовпців."}];
+initTest(questions);
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 7.1 - Структури | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 7.1</h1>
+<p style="color:var(--text-muted)">Структури</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Що таке структура?", "options": ["Функція", "Тип даних з полями", "Клас", "Масив"], "correct": 1, "explanation": "struct об'єднує змінні різних типів."}, {"question": "Як оголосити змінну структури?", "options": ["Student s;", "struct Student s;", "Student struct s;", "Обидва перших"], "correct": 3, "explanation": "Student s; або struct Student s;"}, {"question": "Як отримати доступ до поля?", "options": ["s->name", "s.name", "s::name", "s#name"], "correct": 1, "explanation": "s.name - оператор крапка."}, {"question": "Як передати структуру у функцію?", "options": ["За значенням", "За посиланням", "За вказівником", "Все"], "correct": 3, "explanation": "Будь-який спосіб, за посиланням - ефективніше."}, {"question": "Для чого typedef зі структурами?", "options": ["Швидше", "Коротший запис", "Безпечніше", "Не потрібен"], "correct": 1, "explanation": "typedef дозволяє створити псевдонім типу."}, {"question": "Чи може struct мати функції?", "options": ["Ні", "Так, в C++", "Тільки в C", "Тільки static"], "correct": 1, "explanation": "В C++ struct може містити функції-члени."}, {"question": "Різниця struct і class?", "options": ["Немає", "Доступ за замовчуванням", "class краще", "struct застарів"], "correct": 1, "explanation": "struct: public за замовчуванням, class: private."}, {"question": "Як оголосити вказівник на структуру?", "options": ["Student* ptr", "ptr->Student", "Student ptr*", "*Student ptr"], "correct": 0, "explanation": "Student* ptr; ptr->name;"}, {"question": "Що таке вкладена структура?", "options": ["Структура в функції", "Структура в структурі", "Масив структур", "Покажник"], "correct": 1, "explanation": "Вкладена структура - поле типу struct."}, {"question": "Як ініціалізувати структуру?", "options": ["{1, 2, 3}", "(1, 2, 3)", "[1, 2, 3]", "<1, 2, 3>"], "correct": 0, "explanation": "{val1, val2, val3} - список ініціалізації."}, {"question": "Чи можна присвоїти структури?", "options": ["Ні", "Так", "Тільки в C++", "Тільки однакові типи"], "correct": 1, "explanation": "Присвоєння структур копіює всі поля."}, {"question": "Що таке розмір struct?", "options": ["Сума розмірів полів", "≥ суми розмірів (вирівнювання)", "Завжди фіксований", "Залежить від компілятора"], "correct": 1, "explanation": "Розмір ≥ суми полів через вирівнювання."}, {"question": "Як перевизначити operator== для struct?", "options": ["Неможливо", "operator overloading", "friend function", "Все"], "correct": 3, "explanation": "В C++ можна перевантажувати оператори."}, {"question": "Де зберігаються змінні struct?", "options": ["Тільки в стеку", "В стеку або купі", "Тільки в купі", "В глобальній пам'яті"], "correct": 1, "explanation": "Залежить від способу створення."}, {"question": "Що таке anonymous struct?", "options": ["Без імені", "Без полів", "Порожня", "Вкладена"], "correct": 0, "explanation": "Anonymous struct без імені типу."}];
+initTest(questions);
+</script>
+</body></html>

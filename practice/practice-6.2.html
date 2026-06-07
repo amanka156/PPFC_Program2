@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практика 6.2 - Символьні строки | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+<li><a href="../topics/topic-6.2.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Лекція</a></li>
+<li><a href="../tests/test-6.2.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>Тест</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="practice-container">
+<div class="practice-header">
+<h1>Практичні завдання: Тема 6.2</h1>
+<p style="color:var(--text-muted)">Символьні строки</p>
+<span class="practice-badge">10 практичних завдань</span>
+</div>
+
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">1</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Введення і виведення рядка</div>
+          <div class="exercise-description"><p>Зчитайте рядок з пробілами і виведіть його.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    cout &lt;&lt; "Введіть ім'я: ";
+    getline(cin, name);
+    cout &lt;&lt; "Привіт, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">2</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Довжина рядка</div>
+          <div class="exercise-description"><p>Напишіть функцію, яка обчислює довжину C-style рядка.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int my_strlen(const char* str) {
+    int len = 0;
+    while (str[len] != '\0') len++;
+    return len;
+}
+int main() {
+    cout &lt;&lt; my_strlen("Hello") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">3</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Копіювання рядка</div>
+          <div class="exercise-description"><p>Реалізуйте функцію strcpy.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+void my_strcpy(char* dest, const char* src) {
+    while (*src != '\0') {
+        *dest = *src;
+        dest++;
+        src++;
+    }
+    *dest = '\0';
+}
+int main() {
+    char dest[20];
+    my_strcpy(dest, "Hello");
+    cout &lt;&lt; dest &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">4</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Конкатенація рядків</div>
+          <div class="exercise-description"><p>Реалізуйте функцію strcat.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+void my_strcat(char* dest, const char* src) {
+    while (*dest != '\0') dest++;
+    while (*src != '\0') {
+        *dest = *src;
+        dest++;
+        src++;
+    }
+    *dest = '\0';
+}
+int main() {
+    char str[20] = "Hello ";
+    my_strcat(str, "World");
+    cout &lt;&lt; str &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">5</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Порівняння рядків</div>
+          <div class="exercise-description"><p>Реалізуйте функцію strcmp.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int my_strcmp(const char* a, const char* b) {
+    while (*a && *a == *b) { a++; b++; }
+    return *a - *b;
+}
+int main() {
+    cout &lt;&lt; my_strcmp("abc", "abd") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">6</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Реверс рядка</div>
+          <div class="exercise-description"><p>Напишіть функцію для реверсування C-style рядка.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+void reverse(char str[]) {
+    int n = strlen(str);
+    for (int i = 0; i &lt; n / 2; i++)
+        swap(str[i], str[n - 1 - i]);
+}
+int main() {
+    char str[] = "Hello";
+    reverse(str);
+    cout &lt;&lt; str &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">7</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">Паліндром рядка</div>
+          <div class="exercise-description"><p>Перевірте, чи є C-style рядок паліндромом.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+bool isPalindrome(const char* str) {
+    int n = strlen(str);
+    for (int i = 0; i &lt; n / 2; i++)
+        if (str[i] != str[n - 1 - i])
+            return false;
+    return true;
+}
+int main() {
+    cout &lt;&lt; (isPalindrome("radar") ? "Yes" : "No") &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">8</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Підрахунок символів</div>
+          <div class="exercise-description"><p>Підрахуйте кількість входжень символу у рядку.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string str = "hello world";
+    char ch = 'l';
+    int count = 0;
+    for (char c : str)
+        if (c == ch) count++;
+    cout &lt;&lt; count &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">9</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">Пошук підрядка</div>
+          <div class="exercise-description"><p>Знайдіть позицію підрядка у рядку.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string str = "hello world";
+    string sub = "world";
+    size_t pos = str.find(sub);
+    if (pos != string::npos)
+        cout &lt;&lt; "Found at: " &lt;&lt; pos &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Not found" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">10</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Заміна символів</div>
+          <div class="exercise-description"><p>Замініть всі входження символу 'a' на '*'.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string str = "banana";
+    for (char& c : str)
+        if (c == 'a') c = '*';
+    cout &lt;&lt; str &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/code-copy.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+function toggleSolution(btn) {
+  const content = btn.nextElementSibling;
+  if (content && content.classList.contains('solution-content')) {
+    content.classList.toggle('show');
+    btn.textContent = content.classList.contains('show') ? 'Приховати розв'язок' : 'Показати розв'язок';
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 8.1 - Оголошення і ініціалізація покажчика | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 8.1</h1>
+<p style="color:var(--text-muted)">Оголошення і ініціалізація покажчика</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Що таке покажчик?", "options": ["Змінна", "Змінна з адресою", "Функція", "Масив"], "correct": 1, "explanation": "Покажчик зберігає адресу іншої змінної."}, {"question": "Різниця між * і & ?", "options": ["Однакові", "* розіменування, & адреса", "* адреса, & розіменування", "Обидва оператори порівняння"], "correct": 1, "explanation": "& отримує адресу, * отримує значення за адресою."}, {"question": "Що таке розіменування?", "options": ["Отримання адреси", "Отримання значення за адресою", "Видалення змінної", "Копіювання"], "correct": 1, "explanation": "*ptr дає доступ до значення за адресою."}, {"question": "Як працює арифметика покажчиків?", "options": ["В байтах", "В одиницях типу", "В бітах", "Не працює"], "correct": 1, "explanation": "ptr+1 зміщується на sizeof(*ptr) байтів."}, {"question": "Навіщо void* ?", "options": ["Універсальний покажчик", "Порожній покажчик", "Швидкий", "Безпечний"], "correct": 0, "explanation": "void* - універсальний покажчик на будь-який тип."}, {"question": "Що таке nullptr?", "options": ["0", "NULL", "Сучасний нульовий покажчик", "Все"], "correct": 2, "explanation": "nullptr - типобезпечний нульовий покажчик C++11."}, {"question": "Як перевірити, чи покажчик валідний?", "options": ["if (ptr)", "if (ptr != nullptr)", "if (ptr != NULL)", "Все"], "correct": 3, "explanation": "Будь-яка перевірка на ненульовість."}, {"question": "Що станеться при delete nullptr?", "options": ["Помилка", "Нічого", "Витік пам'яті", "Сегфолт"], "correct": 1, "explanation": "delete nullptr безпечний (no-op)."}, {"question": "Що таке dangling pointer?", "options": ["Новий покажчик", "Покажчик на звільнену пам'ять", "Нульовий покажчик", "Вказівник на стек"], "correct": 1, "explanation": "Dangling pointer вказує на вже звільнену пам'ять."}, {"question": "Що таке memory leak?", "options": ["Витік даних", "Неочищена динамічна пам'ять", "Швидке виділення", "Фрагментація"], "correct": 1, "explanation": "Витік пам'яті - пам'ять виділена, але не звільнена."}, {"question": "Як передати покажчик у функцію?", "options": ["За значенням", "За посиланням", "Вказівник на вказівник", "Все"], "correct": 3, "explanation": "Можна передавати різними способами."}, {"question": "Що таке const int* ?", "options": ["Константний покажчик", "Покажчик на константу", "Обидва", "Ні те ні інше"], "correct": 1, "explanation": "const int* - покажчик на константу (дані незмінні)."}, {"question": "Що таке int* const ?", "options": ["Константний покажчик", "Покажчик на константу", "Обидва", "Ні те ні інше"], "correct": 0, "explanation": "int* const - константний покажчик (адреса незмінна)."}, {"question": "Як створити масив через new?", "options": ["new int[n]", "new int(n)", "malloc(n)", "calloc(n)"], "correct": 0, "explanation": "new int[n] створює динамічний масив."}, {"question": "Що таке smart pointer?", "options": ["Розумний вказівник", "Автоматичне управління пам'яттю", "unique_ptr/shared_ptr", "Все"], "correct": 3, "explanation": "Smart pointers автоматично керують пам'яттю."}];
+initTest(questions);
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 4.1 - Підпрограми. Функції користувача | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 4.1</h1>
+<p style="color:var(--text-muted)">Підпрограми. Функції користувача</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Яка різниця між void і int функцією?", "options": ["Void повертає void*", "Int повертає значення, void - ні", "Немає різниці", "Void швидше"], "correct": 1, "explanation": "void функція не повертає значення, int - повертає ціле."}, {"question": "Для чого прототипи функцій?", "options": ["Швидкодія", "Дозволяють викликати до визначення", "Безпека", "Краса коду"], "correct": 1, "explanation": "Прототип дозволяє викликати функцію до її визначення."}, {"question": "Різниця між передачею за значенням і посиланням?", "options": ["Немає", "Посилання змінює оригінал", "Значення швидше", "Посилання копіює"], "correct": 1, "explanation": "За посиланням функція може змінити оригінальну змінну."}, {"question": "Що таке перевантаження функцій?", "options": ["Занадто багато функцій", "Одне ім'я, різні параметри", "Рекурсія", "Вкладені функції"], "correct": 1, "explanation": "Перевантаження - кілька функцій з одним іменем, але різними параметрами."}, {"question": "Як задати параметр за замовчуванням?", "options": ["void f(int x = 5)", "void f(int x)", "void f(default x)", "void f(int x:5)"], "correct": 0, "explanation": "int x = 5 в оголошенні функції."}, {"question": "Що таке рекурсія?", "options": ["Цикл", "Функція викликає сама себе", "Перевантаження", "Вкладена функція"], "correct": 1, "explanation": "Рекурсія - коли функція викликає саму себе."}, {"question": "Що таке inline функція?", "options": ["Функція в окремому файлі", "Функція, яку компілятор може вставити", "Швидка функція", "Мала функція"], "correct": 1, "explanation": "inline пропонує компілятору вставити код функції на місце виклику."}, {"question": "Як повернути кілька значень?", "options": ["Через return", "Через посилання/вказівники", "Неможливо", "Через масив"], "correct": 1, "explanation": "Через параметри-посилання або вказівники."}, {"question": "Що таке параметр-вказівник?", "options": ["Копія значення", "Адреса змінної", "Константа", "Посилання"], "correct": 1, "explanation": "Вказівник передає адресу змінної у функцію."}, {"question": "Який символ для посилання?", "options": ["*", "&", "->", "::"], "correct": 1, "explanation": "& використовується для оголошення посилання."}, {"question": "Що таке функція змінної кількості параметрів?", "options": ["Перевантажена", "Variadic (ellipsis ...)", "Шаблонна", "Віртуальна"], "correct": 1, "explanation": "Функції з ... приймають змінну кількість аргументів."}, {"question": "Що таке заголовок функції?", "options": ["Коментар", "Прототип/сигнатура", "Тіло", "Повернення"], "correct": 1, "explanation": "Заголовок включає ім'я, параметри і тип повернення."}, {"question": "Чи може функція викликати іншу?", "options": ["Ні", "Так", "Тільки main", "Тільки рекурсивно"], "correct": 1, "explanation": "Будь-яка функція може викликати будь-яку іншу."}, {"question": "Що таке локальна функція?", "options": ["Всередині функції", "C++ не підтримує", "Статична", "Вкладена"], "correct": 1, "explanation": "C++ не підтримує вкладені функції."}, {"question": "Де оголошуються глобальні функції?", "options": ["Всередині main", "Поза всіма функціями", "В класі", "В просторі імен"], "correct": 1, "explanation": "Глобальні функції оголошуються на глобальному рівні."}];
+initTest(questions);
+</script>
+</body></html>

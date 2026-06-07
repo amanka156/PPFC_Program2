@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практика 2.3 - Арифметичні вирази. Формати для виводу д | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+<li><a href="../topics/topic-2.3.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Лекція</a></li>
+<li><a href="../tests/test-2.3.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>Тест</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="practice-container">
+<div class="practice-header">
+<h1>Практичні завдання: Тема 2.3</h1>
+<p style="color:var(--text-muted)">Арифметичні вирази. Формати для виводу даних</p>
+<span class="practice-badge">10 практичних завдань</span>
+</div>
+
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">1</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Інкремент і декремент</div>
+          <div class="exercise-description"><p>Продемонструйте різницю між префіксним і постфіксним інкрементом.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5, b = 5;
+    cout &lt;&lt; "a++ = " &lt;&lt; a++ &lt;&lt; endl;
+    cout &lt;&lt; "++b = " &lt;&lt; ++b &lt;&lt; endl;
+    cout &lt;&lt; "a = " &lt;&lt; a &lt;&lt; " b = " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">2</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Форматований вивід</div>
+          <div class="exercise-description"><p>Виведіть таблицю чисел з вирівнюванням і фіксованою точністю.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    for (int i = 1; i &lt;= 5; i++) {
+        cout &lt;&lt; setw(5) &lt;&lt; i &lt;&lt; setw(10) &lt;&lt; i * 3.14159 &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">3</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">Бітові операції</div>
+          <div class="exercise-description"><p>Продемонструйте роботу &, |, ^, ~, &lt;&lt;, &gt;&gt; операторів.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5, b = 3;
+    cout &lt;&lt; "a &amp; b = " &lt;&lt; (a &amp; b) &lt;&lt; endl;
+    cout &lt;&lt; "a | b = " &lt;&lt; (a | b) &lt;&lt; endl;
+    cout &lt;&lt; "a ^ b = " &lt;&lt; (a ^ b) &lt;&lt; endl;
+    cout &lt;&lt; "~a = " &lt;&lt; (~a) &lt;&lt; endl;
+    cout &lt;&lt; "a &lt;&lt; 1 = " &lt;&lt; (a &lt;&lt; 1) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">4</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Обчислення виразів</div>
+          <div class="exercise-description"><p>Обчисліть значення математичного виразу з урахуванням пріоритету операторів.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int result = 5 + 3 * 2 - 4 / 2;
+    cout &lt;&lt; "5 + 3 * 2 - 4 / 2 = " &lt;&lt; result &lt;&lt; endl;
+    cout &lt;&lt; "(5 + 3) * (2 - 4) / 2 = " &lt;&lt; (5 + 3) * (2 - 4) / 2 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">5</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Шістнадцятковий і вісімковий вивід</div>
+          <div class="exercise-description"><p>Виведіть число 255 у десятковому, шістнадцятковому і вісімковому форматах.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x = 255;
+    cout &lt;&lt; "Decimal: " &lt;&lt; dec &lt;&lt; x &lt;&lt; endl;
+    cout &lt;&lt; "Hex:     " &lt;&lt; hex &lt;&lt; x &lt;&lt; endl;
+    cout &lt;&lt; "Octal:   " &lt;&lt; oct &lt;&lt; x &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">6</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Математичні функції</div>
+          <div class="exercise-description"><p>Використайте функції з cmath: pow, sqrt, sin, cos, abs.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "pow(2,8) = " &lt;&lt; pow(2, 8) &lt;&lt; endl;
+    cout &lt;&lt; "sqrt(16) = " &lt;&lt; sqrt(16) &lt;&lt; endl;
+    cout &lt;&lt; "abs(-10) = " &lt;&lt; abs(-10) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">7</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Калькулятор відсотків</div>
+          <div class="exercise-description"><p>Напишіть програму для обчислення відсотка від числа.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double number, percent;
+    cout &lt;&lt; "Число: "; cin &gt;&gt; number;
+    cout &lt;&lt; "Відсоток: "; cin &gt;&gt; percent;
+    cout &lt;&lt; percent &lt;&lt; "% від " &lt;&lt; number &lt;&lt; " = " &lt;&lt; number * percent / 100 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">8</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">Обчислення НСД і НСК</div>
+          <div class="exercise-description"><p>Напишіть програму для обчислення НСД і НСК двох чисел.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int gcd(int a, int b) {
+    while (b) { int t = b; b = a % b; a = t; }
+    return a;
+}
+int main() {
+    int a = 48, b = 18;
+    cout &lt;&lt; "НСД = " &lt;&lt; gcd(a, b) &lt;&lt; endl;
+    cout &lt;&lt; "НСК = " &lt;&lt; a * b / gcd(a, b) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">9</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Таблиця множення</div>
+          <div class="exercise-description"><p>Виведіть таблицю множення 10x10 у форматованому вигляді.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 10; i++) {
+        for (int j = 1; j &lt;= 10; j++)
+            cout &lt;&lt; setw(4) &lt;&lt; i * j;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">10</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">Обчислення ступеня</div>
+          <div class="exercise-description"><p>Напишіть програму для обчислення a^n без використання pow.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+long long power(int a, int n) {
+    long long result = 1;
+    for (int i = 0; i &lt; n; i++)
+        result *= a;
+    return result;
+}
+int main() {
+    cout &lt;&lt; "2^10 = " &lt;&lt; power(2, 10) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/code-copy.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+function toggleSolution(btn) {
+  const content = btn.nextElementSibling;
+  if (content && content.classList.contains('solution-content')) {
+    content.classList.toggle('show');
+    btn.textContent = content.classList.contains('show') ? 'Приховати розв'язок' : 'Показати розв'язок';
+  }
+}
+</script>
+</body></html>

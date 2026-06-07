@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 7.2 - Масиви структур | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 7.2</h1>
+<p style="color:var(--text-muted)">Масиви структур</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Як оголосити масив структур?", "options": ["Student arr[10]", "struct Student arr[10]", "Student[10] arr", "Обидва перших"], "correct": 3, "explanation": "Student arr[10] або struct Student arr[10]."}, {"question": "Як отримати доступ до поля елемента?", "options": ["arr.name[i]", "arr[i].name", "arr->i.name", "arr(i).name"], "correct": 1, "explanation": "arr[i].name - індекс, потім поле."}, {"question": "Як відсортувати масив структур?", "options": ["qsort", "bubble sort з порівнянням полів", "sort()", "Все"], "correct": 3, "explanation": "Будь-який алгоритм з порівнянням полів."}, {"question": "Як знайти елемент у масиві структур?", "options": ["Лінійний пошук", "Бінарний пошук", "По ключу", "Все"], "correct": 3, "explanation": "Пошук за значенням певного поля."}, {"question": "Чому зручні масиви структур?", "options": ["Компактність", "Логічна організація", "Простота обробки", "Все"], "correct": 3, "explanation": "Зручно зберігати пов'язані дані разом."}, {"question": "Як передати масив структур у функцію?", "options": ["Student arr[]", "Student* arr", "const Student arr[]", "Все"], "correct": 3, "explanation": "Як звичайний масив, за вказівником."}, {"question": "Як знайти максимум за полем?", "options": ["Сортування", "Лінійний пошук", "qsort", "Все"], "correct": 3, "explanation": "Будь-яким способом знаходимо максимум."}, {"question": "Як додати запис у масив?", "options": ["arr[n] = value", "В кінець", "Вставка", "Все"], "correct": 3, "explanation": "Залежно від потреб."}, {"question": "Як видалити запис?", "options": ["Зсунути елементи", "Зменшити лічильник", "Обидва", "Неможливо"], "correct": 2, "explanation": "Зсунути і зменшити кількість."}, {"question": "Що таке ключ пошуку?", "options": ["Поле за яким шукаємо", "Індекс", "Значення", "Все"], "correct": 0, "explanation": "Поле структури, за яким виконується пошук."}, {"question": "Як редагувати запис?", "options": ["Знайти і змінити поле", "Видалити і додати", "Створити новий", "Все"], "correct": 0, "explanation": "Знайти індекс і змінити поле."}, {"question": "Що таке фільтрація?", "options": ["Сортування", "Вибір за умовою", "Пошук", "Видалення"], "correct": 1, "explanation": "Фільтрація - вибір елементів за умовою."}, {"question": "Як зберегти масив структур у файл?", "options": ["write()", "fwrite()", "<<", "Все"], "correct": 3, "explanation": "Різні способи запису у файл."}, {"question": "Як прочитати з файлу?", "options": ["read()", "fread()", ">>", "Все"], "correct": 3, "explanation": "Різні способи читання."}, {"question": "Чому масив має фіксований розмір?", "options": ["Простота", "Ефективність", "Обмеження C-style масивів", "Все"], "correct": 2, "explanation": "Статичні масиви мають фіксований розмір."}];
+initTest(questions);
+</script>
+</body></html>

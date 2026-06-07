@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 6.2 - Символьні строки | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 6.2</h1>
+<p style="color:var(--text-muted)">Символьні строки</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Різниця між char[] і string?", "options": ["Немає", "string - клас, char[] - масив", "char[] краще", "string швидше"], "correct": 1, "explanation": "string - клас C++, char[] - C-style рядок."}, {"question": "Для чого getline()?", "options": ["Читання слова", "Читання рядка з пробілами", "Виведення", "Запис"], "correct": 1, "explanation": "getline читає рядок включно з пробілами."}, {"question": "Як знайти підрядок?", "options": ["find()", "search()", "locate()", "index()"], "correct": 0, "explanation": "string::find() шукає підрядок."}, {"question": "Що робить strcmp?", "options": ["Копіює", "Порівнює", "Об'єднує", "Довжина"], "correct": 1, "explanation": "strcmp порівнює два C-style рядки."}, {"question": "Як конкатенувати string?", "options": ["+", "concat()", "append()", "Все"], "correct": 3, "explanation": "+ та += для string."}, {"question": "Як отримати довжину string?", "options": ["size()", "length()", "strlen()", "Все крім strlen для string"], "correct": 3, "explanation": "s.length() або s.size() для string."}, {"question": "Що таке нуль-термінований рядок?", "options": ["Рядок з \u0000", "Порожній рядок", "Рядок з 0", "Невірний рядок"], "correct": 0, "explanation": "C-style рядок закінчується символом \u0000."}, {"question": "Як перетворити число в рядок?", "options": ["atoi()", "to_string()", "stoi()", "convert()"], "correct": 1, "explanation": "to_string() перетворює число в string."}, {"question": "Як перетворити рядок в число?", "options": ["atoi()", "stoi()", "to_int()", "Все"], "correct": 3, "explanation": "stoi(), atoi() тощо."}, {"question": "Що робить substr(pos, len)?", "options": ["Знаходить підрядок", "Повертає підрядок", "Замінює", "Видаляє"], "correct": 1, "explanation": "substr повертає підрядок."}, {"question": "Що таке EOF?", "options": ["End Of File", "Error Of File", "Enter Output File", "End Output Flag"], "correct": 0, "explanation": "EOF - кінець файлу."}, {"question": "Як перевірити порожність string?", "options": ["s == ''", "s.empty()", "s.length() == 0", "Все"], "correct": 3, "explanation": "empty(), length()==0, порівняння."}, {"question": "Що робить strcpy?", "options": ["Порівнює", "Копіює", "Об'єднує", "Довжина"], "correct": 1, "explanation": "strcpy копіює рядок."}, {"question": "Що робить strcat?", "options": ["Копіює", "Об'єднує", "Порівнює", "Довжина"], "correct": 1, "explanation": "strcat додає рядок в кінець."}, {"question": "Як очистити string?", "options": ["s.delete()", "s.clear()", "s = ''", "Все крім delete"], "correct": 3, "explanation": "clear() або присвоєння порожнього рядка."}];
+initTest(questions);
+</script>
+</body></html>

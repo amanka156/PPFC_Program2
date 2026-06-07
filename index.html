@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Academy - Повний курс програмування мовою C++</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="index.html" class="active">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Головна
+        </a></li>
+        <li><a href="#modules">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>
+          Теми
+        </a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Головна
+      </a></li>
+      <li><a href="#modules">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>
+        Теми курсу
+      </a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Вивчай C++</h1>
+      <p>Повний курс програмування мовою C++: від основ мови до складних алгоритмів і структур даних</p>
+      <div class="hero-buttons">
+        <a href="#modules" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Почати навчання
+        </a>
+        <a href="#features" class="btn btn-secondary">Дізнатися більше</a>
+      </div>
+    </div>
+    <img src="images/hero-code.png" alt="" class="hero-image">
+    <div class="scroll-indicator">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section fade-in">
+    <h2 class="section-title">Зміст курсу</h2>
+    <p class="section-subtitle">Всебічний навчальний курс з програмування мовою C++</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">26</div>
+        <div class="stat-label">навчальних тем</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10</div>
+        <div class="stat-label">модулів</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">400+</div>
+        <div class="stat-label">тестових питань</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">260+</div>
+        <div class="stat-label">практичних завдань</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules Section -->
+  <section class="modules-section" id="modules">
+    <div class="section fade-in">
+      <h2 class="section-title">Теми курсу</h2>
+      <p class="section-subtitle">Оберіть модуль та тему для вивчення</p>
+      <div id="modules-container"></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section fade-in" id="features">
+    <h2 class="section-title">Можливості платформи</h2>
+    <p class="section-subtitle">Все, що потрібно для ефективного навчання</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        </div>
+        <h3>Повний лекційний матеріал</h3>
+        <p>Детальні лекції з усіх тем курсу з прикладами коду та поясненнями</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>
+        </div>
+        <h3>Інтерактивні тести</h3>
+        <p>Перевірте свої знання за допомогою тестів по кожній темі</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </div>
+        <h3>Практичні завдання</h3>
+        <p>10 практичних завдань з розв'язками для кожної теми</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="section">
+      <div class="cta-content fade-in">
+        <h2>Готові почати?</h2>
+        <p>Почніть свій шлях у програмуванні з повним курсом C++</p>
+        <a href="#modules" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Розпочати навчання
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="#modules">Теми</a></li>
+      </ul>
+      <div class="footer-copy"> C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+
+  <script src="js/navigation.js"></script>
+  <script>
+    // Open first module by default
+    document.addEventListener('DOMContentLoaded', function() {
+      const firstHeader = document.querySelector('.module-header');
+      if (firstHeader) toggleModule(firstHeader);
+    });
+  </script>
+</body>
+</html>

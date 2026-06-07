@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 1.2 - Компілятор, інтерпретатор, компонувальни | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 1.2</h1>
+<p style="color:var(--text-muted)">Компілятор, інтерпретатор, компонувальник</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Яка роль компонувальника (linker)?", "options": ["Перевірка синтаксису", "Об'єднання об'єктних файлів", "Виконання програми", "Редагування коду"], "correct": 1, "explanation": "Linker об'єднує .obj файли та бібліотеки в .exe."}, {"question": "Чим відрізняється об'єктний файл від виконуваного?", "options": ["Нічим", "Об'єктний не можна виконати без компонування", "Виконуваний менший", "Об'єктний - це текст"], "correct": 1, "explanation": ".obj потрібно скомпонувати для отримання .exe."}, {"question": "Що робить #include <iostream>?", "options": ["Відкриває файл", "Підключає бібліотеку вводу-виводу", "Компілює програму", "Запускає програму"], "correct": 1, "explanation": "Підключає заголовковий файл iostream."}, {"question": "Чому C++ вважається мовою високого рівня?", "options": ["Вона складна", "Вона абстрагується від апаратури", "Вона швидка", "Вона стара"], "correct": 1, "explanation": "Високий рівень абстракції від апаратного забезпечення."}, {"question": "Який етап перевіряє синтаксичні помилки?", "options": ["Компонування", "Виконання", "Компіляція", "Препроцесинг"], "correct": 2, "explanation": "Компілятор перевіряє синтаксис."}, {"question": "Що створює препроцесор?", "options": ["Виконуваний файл", "Розширений вихідний код", "Об'єктний файл", "Бібліотеку"], "correct": 1, "explanation": "Препроцесор створює розширений вихідний код."}, {"question": "Що таке IDE?", "options": ["Internet Data Exchange", "Integrated Development Environment", "Internal Drive Engine", "Integrated Data Editor"], "correct": 1, "explanation": "Integrated Development Environment - інтегроване середовище розробки."}, {"question": "Яке розширення мають C++ файли?", "options": [".txt", ".cpp", ".exe", ".h"], "correct": 1, "explanation": "Файли C++ мають розширення .cpp."}, {"question": "Який файл створює компілятор?", "options": [".exe", ".obj", ".cpp", ".h"], "correct": 1, "explanation": "Компілятор створює об'єктний файл .obj."}, {"question": "Що таке директива #define?", "options": ["Підключення файлу", "Визначення макросу", "Умовна компіляція", "Оголошення змінної"], "correct": 1, "explanation": "#define використовується для макросів."}, {"question": "Який файл є результатом роботи лінкера?", "options": [".obj", ".cpp", ".exe", ".h"], "correct": 2, "explanation": "Лінкер створює виконуваний файл .exe."}, {"question": "Де має бути функція main()?", "options": ["У будь-якому файлі", "Обов'язково в програмі", "Тільки для великих програм", "У бібліотеці"], "correct": 1, "explanation": "main() є обов'язковою точкою входу."}, {"question": "Що таке простір імен (namespace)?", "options": ["Область пам'яті", "Область для уникнення конфліктів імен", "Тип даних", "Функція"], "correct": 1, "explanation": "Namespace дозволяє уникати конфліктів імен."}, {"question": "Який оператор використовується для простору імен std?", "options": ["include", "using", "define", "import"], "correct": 1, "explanation": "using namespace std;"}, {"question": "Скільки етапів обробки коду в C++?", "options": ["2", "3", "4", "5"], "correct": 3, "explanation": "5 етапів: написання, препроцесинг, компіляція, компонування, виконання."}];
+initTest(questions);
+</script>
+</body></html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практика 5.1 - Алгоритми і величини. Лінійні алгоритми | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+<li><a href="../topics/topic-5.1.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Лекція</a></li>
+<li><a href="../tests/test-5.1.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>Тест</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="practice-container">
+<div class="practice-header">
+<h1>Практичні завдання: Тема 5.1</h1>
+<p style="color:var(--text-muted)">Алгоритми і величини. Лінійні алгоритми</p>
+<span class="practice-badge">10 практичних завдань</span>
+</div>
+
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">1</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Лінійний алгоритм суми</div>
+          <div class="exercise-description"><p>Напишіть лінійний алгоритм обчислення суми двох чисел.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cout &lt;&lt; "a, b: ";
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; "Sum = " &lt;&lt; a + b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">2</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Обчислення площі трикутника</div>
+          <div class="exercise-description"><p>Реалізуйте формулу Герона для обчислення площі трикутника.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main() {
+    double a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    double p = (a + b + c) / 2;
+    double s = sqrt(p * (p-a) * (p-b) * (p-c));
+    cout &lt;&lt; "Area = " &lt;&lt; s &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">3</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Перетворення температури</div>
+          <div class="exercise-description"><p>Напишіть лінійний алгоритм перетворення °C у °F.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double c;
+    cin &gt;&gt; c;
+    double f = c * 9.0/5.0 + 32;
+    cout &lt;&lt; f &lt;&lt; "°F" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">4</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Обчислення відстані</div>
+          <div class="exercise-description"><p>Обчисліть відстань між двома точками за координатами.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main() {
+    double x1, y1, x2, y2;
+    cin &gt;&gt; x1 &gt;&gt; y1 &gt;&gt; x2 &gt;&gt; y2;
+    double d = sqrt((x2-x1)*(x2-x1) + (y2-y1)*(y2-y1));
+    cout &lt;&lt; "Distance = " &lt;&lt; d &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">5</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Обчислення ІМТ</div>
+          <div class="exercise-description"><p>Напишіть програму для обчислення індексу маси тіла (BMI).</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double weight, height;
+    cout &lt;&lt; "Weight (kg): "; cin &gt;&gt; weight;
+    cout &lt;&lt; "Height (m): "; cin &gt;&gt; height;
+    double bmi = weight / (height * height);
+    cout &lt;&lt; "BMI = " &lt;&lt; bmi &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">6</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Псевдокод у C++</div>
+          <div class="exercise-description"><p>Перетворіть псевдокод знаходження максимуму у програму.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>// pseudocode:
+// max = a
+// if b &gt; max then max = b
+// if c &gt; max then max = c
+
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    int max = a;
+    if (b &gt; max) max = b;
+    if (c &gt; max) max = c;
+    cout &lt;&lt; "Max = " &lt;&lt; max &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">7</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Обчислення периметра</div>
+          <div class="exercise-description"><p>Напишіть програму для обчислення периметра многокутника.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    double side, perimeter = 0;
+    cout &lt;&lt; "Number of sides: "; cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "Side " &lt;&lt; i+1 &lt;&lt; ": ";
+        cin &gt;&gt; side;
+        perimeter += side;
+    }
+    cout &lt;&lt; "Perimeter = " &lt;&lt; perimeter &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">8</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Обмін валют</div>
+          <div class="exercise-description"><p>Створіть лінійний алгоритм обміну USD у UAH за курсом.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const double RATE = 37.5;
+    double usd;
+    cout &lt;&lt; "USD: "; cin &gt;&gt; usd;
+    cout &lt;&lt; "UAH: " &lt;&lt; usd * RATE &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">9</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Обчислення простих відсотків</div>
+          <div class="exercise-description"><p>Реалізуйте формулу обчислення простих відсотків: P = (K * p * n) / (100 * 360).</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double K, p;
+    int n;
+    cout &lt;&lt; "K, p, n: ";
+    cin &gt;&gt; K &gt;&gt; p &gt;&gt; n;
+    double P = (K * p * n) / (100.0 * 360.0);
+    cout &lt;&lt; "P = " &lt;&lt; P &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">10</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Лінійний пошук</div>
+          <div class="exercise-description"><p>Реалізуйте лінійний пошук елемента у масиві.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[] = {5, 3, 8, 1, 9};
+    int key = 8;
+    int n = 5;
+    int pos = -1;
+    for (int i = 0; i &lt; n; i++)
+        if (arr[i] == key) { pos = i; break; }
+    cout &lt;&lt; "Position: " &lt;&lt; pos &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/code-copy.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+function toggleSolution(btn) {
+  const content = btn.nextElementSibling;
+  if (content && content.classList.contains('solution-content')) {
+    content.classList.toggle('show');
+    btn.textContent = content.classList.contains('show') ? 'Приховати розв'язок' : 'Показати розв'язок';
+  }
+}
+</script>
+</body></html>

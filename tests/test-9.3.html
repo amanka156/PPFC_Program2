@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 9.3 - Створення файлу довільного доступу | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 9.3</h1>
+<p style="color:var(--text-muted)">Створення файлу довільного доступу</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Що таке довільний доступ?", "options": ["Послідовний", "Прямий доступ до будь-якого запису", "Тільки читання", "Тільки запис"], "correct": 1, "explanation": "Довільний доступ - звернення до будь-якого запису."}, {"question": "Різниця seekg і seekp?", "options": ["g=get, p=put", "Читання vs запис", "Все", "Немає"], "correct": 2, "explanation": "seekg для читання, seekp для запису."}, {"question": "Як обчислити позицію n-го запису?", "options": ["n * sizeof(Record)", "n", "n + 1", "sizeof(Record)"], "correct": 0, "explanation": "Позиція = n * sizeof(Record)."}, {"question": "Як редагувати запис?", "options": ["seekp + write", "seekg + read", "Обидва", "Тільки append"], "correct": 2, "explanation": "Читати, модифікувати, записати."}, {"question": "Переваги довільного доступу?", "options": ["Швидкість", "Ефективність", "Гнучкість", "Все"], "correct": 3, "explanation": "Швидкий доступ без послідовного читання."}, {"question": "Що таке tellg/tellp?", "options": ["Поточна позиція", "Розмір файлу", "Кінець файлу", "Початок файлу"], "correct": 0, "explanation": "tellg/tellp повертають поточну позицію."}, {"question": "Як додати запис у середину?", "options": ["Зсунути записи", "Створити новий файл", "Обидва", "Неможливо"], "correct": 2, "explanation": "Потрібно зсувати або перестворювати."}, {"question": "Як видалити запис?", "options": ["Позначити як видалений", "Зсунути записи", "Створити новий файл", "Все"], "correct": 3, "explanation": "Різні стратегії видалення."}, {"question": "Що таке індексний файл?", "options": ["Окремий файл з позиціями", "Той самий файл", "Бінарний файл", "Текстовий файл"], "correct": 0, "explanation": "Індексний файл містить ключі і позиції."}, {"question": "Як оновити запис фіксованого розміру?", "options": ["Пряме перезаписування", "Видалити і додати", "Додати в кінець", "Все"], "correct": 0, "explanation": "Якщо розмір не змінюється - прямий запис."}, {"question": "Що таке relative record number?", "options": ["Відносний номер запису", "Абсолютна позиція", "Індекс", "Ключ"], "correct": 0, "explanation": "Номер запису відносно початку файлу."}, {"question": "Навіщо fstream?", "options": ["Читання", "Запис", "Обидва", "Ні для чого"], "correct": 2, "explanation": "fstream підтримує читання і запис."}, {"question": "Що станеться при seekp за межі файлу?", "options": ["Помилка", "Розширення файлу", "Невизначена поведінка", "Залежить від ОС"], "correct": 3, "explanation": "Залежить від реалізації."}, {"question": "Як синхронізувати seekg і seekp?", "options": ["Окремі позиції", "Так само", "Не потрібно", "Використовувати одну"], "correct": 0, "explanation": "get і put мають незалежні позиції."}, {"question": "Як очищувати видалені записи?", "options": ["Упаковка файлу", "Стиснення", "Перестворення", "Все"], "correct": 3, "explanation": "Переписування файлу без видалених записів."}];
+initTest(questions);
+</script>
+</body></html>

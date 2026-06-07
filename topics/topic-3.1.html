@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тема 3.1 - Алгоритмічний вибір альтернатив (Умовний оператор ... | C++ Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+        <li><a href="../index.html#modules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Теми</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+    </ul>
+  </div>
+
+  <div class="page-content">
+    <div class="topic-layout">
+      <div class="topic-main">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="topic-header">
+          <span class="topic-badge">Тема 3.1</span>
+          <h1 class="topic-title">Алгоритмічний вибір альтернатив (Умовний оператор if-else. Множинний вибір switch)</h1>
+        </div>
+        <div class="lecture-content">
+          
+<img src="../images/topic-conditions.png" alt="Умовні оператори">
+
+<h2>1. Умовний оператор if-else</h2>
+<p>Умовний оператор <code>if</code> дозволяє виконувати певний блок коду тільки за виконання певної умови. Це базова конструкція для створення розгалужень у програмі.</p>
+
+<h3>Синтаксис if-else:</h3>
+<pre><code><span class="syntax-keyword">if</span> (умова) {
+    <span class="syntax-comment">// блок коду, який виконується, якщо умова істинна</span>
+} <span class="syntax-keyword">else if</span> (інша_умова) {
+    <span class="syntax-comment">// блок коду для альтернативної умови</span>
+} <span class="syntax-keyword">else</span> {
+    <span class="syntax-comment">// блок коду, який виконується, якщо жодна умова не виконалась</span>
+}</code></pre>
+
+<h3>Приклад програми з if-else:</h3>
+<pre><code><span class="syntax-preprocessor">#include &lt;iostream&gt;</span>
+<span class="syntax-keyword">using namespace</span> std;
+
+<span class="syntax-type">int</span> <span class="syntax-function">main</span>() {
+    <span class="syntax-type">int</span> age;
+    cout &lt;&lt; <span class="syntax-string">"Введіть ваш вік: "</span>;
+    cin &gt;&gt; age;
+
+    <span class="syntax-keyword">if</span> (age &lt; <span class="syntax-number">13</span>) {
+        cout &lt;&lt; <span class="syntax-string">"Ви - дитина"</span> &lt;&lt; endl;
+    } <span class="syntax-keyword">else if</span> (age &lt; <span class="syntax-number">20</span>) {
+        cout &lt;&lt; <span class="syntax-string">"Ви - підліток"</span> &lt;&lt; endl;
+    } <span class="syntax-keyword">else if</span> (age &lt; <span class="syntax-number">65</span>) {
+        cout &lt;&lt; <span class="syntax-string">"Ви - дорослий"</span> &lt;&lt; endl;
+    } <span class="syntax-keyword">else</span> {
+        cout &lt;&lt; <span class="syntax-string">"Ви - пенсіонер"</span> &lt;&lt; endl;
+    }
+
+    <span class="syntax-keyword">return</span> <span class="syntax-number">0</span>;
+}</code></pre>
+
+<h3>Оператори порівняння:</h3>
+<table>
+<tr><th>Оператор</th><th>Опис</th><th>Приклад</th></tr>
+<tr><td><code>==</code></td><td>Дорівнює</td><td><code>a == b</code></td></tr>
+<tr><td><code>!=</code></td><td>Не дорівнює</td><td><code>a != b</code></td></tr>
+<tr><td><code>&lt;</code></td><td>Менше</td><td><code>a &lt; b</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Більше</td><td><code>a &gt; b</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>Менше або дорівнює</td><td><code>a &lt;= b</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>Більше або дорівнює</td><td><code>a &gt;= b</code></td></tr>
+</table>
+
+<h3>Логічні оператори:</h3>
+<table>
+<tr><th>Оператор</th><th>Опис</th><th>Приклад</th></tr>
+<tr><td><code>&&</code></td><td>Логічне І (AND)</td><td><code>a > 0 && a < 10</code></td></tr>
+<tr><td><code>||</code></td><td>Логічне АБО (OR)</td><td><code>a < 0 || a > 100</code></td></tr>
+<tr><td><code>!</code></td><td>Логічне НЕ (NOT)</td><td><code>!(a == b)</code></td></tr>
+</table>
+
+<h2>2. Тернарний оператор</h2>
+<p><strong>Тернарний оператор</strong> - скорочена форма if-else для простих умов:</p>
+<pre><code>змінна = (умова) ? значення_якщо_true : значення_якщо_false;
+
+// Приклад:
+int max = (a > b) ? a : b;  // max отримає більше з двох чисел</code></pre>
+
+<h2>3. Множинний вибір switch</h2>
+<p>Оператор <code>switch</code> використовується для вибору одного з багатьох блоків коду на основі значення змінної.</p>
+
+<pre><code><span class="syntax-keyword">switch</span> (вираз) {
+    <span class="syntax-keyword">case</span> значення1:
+        <span class="syntax-comment">// код</span>
+        <span class="syntax-keyword">break</span>;
+    <span class="syntax-keyword">case</span> значення2:
+        <span class="syntax-comment">// код</span>
+        <span class="syntax-keyword">break</span>;
+    <span class="syntax-keyword">default</span>:
+        <span class="syntax-comment">// код за замовчуванням</span>
+}
+</code></pre>
+
+<h3>Приклад програми з switch:</h3>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int day;
+    cout << "Введіть номер дня тижня (1-7): ";
+    cin >> day;
+
+    switch (day) {
+        case 1:
+            cout << "Понеділок" << endl;
+            break;
+        case 2:
+            cout << "Вівторок" << endl;
+            break;
+        case 3:
+            cout << "Середа" << endl;
+            break;
+        case 4:
+            cout << "Четвер" << endl;
+            break;
+        case 5:
+            cout << "П'ятниця" << endl;
+            break;
+        case 6:
+            cout << "Субота" << endl;
+            break;
+        case 7:
+            cout << "Неділя" << endl;
+            break;
+        default:
+            cout << "Неправильний номер!" << endl;
+    }
+
+    return 0;
+}</code></pre>
+
+<div class="callout callout-warning">
+<div class="callout-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>Важливо</div>
+<p>Не забувайте про оператор break в кінці кожного case! Без нього виконання "провалиться" в наступний case (це називається fall-through).</p>
+</div>
+
+<h2>Контрольні питання</h2>
+<ol>
+<li>Яка різниця між операторами = і == в C++?</li>
+<li>Для чого використовується оператор else if?</li>
+<li>Що станеться, якщо забути break у case оператора switch?</li>
+<li>Коли краще використовувати switch замість if-else?</li>
+<li>Як працює тернарний оператор?</li>
+</ol>
+        </div>
+        <div class="bottom-nav" id="bottom-nav"></div>
+      </div>
+      <div class="topic-sidebar" id="topic-sidebar"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/code-copy.js"></script>
+  <script>buildBreadcrumb('3.1'); buildSidebar('3.1'); buildBottomNav('3.1');</script>
+</body>
+</html>

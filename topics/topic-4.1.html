@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тема 4.1 - Підпрограми, їх різновиди та способи використання ... | C++ Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+        <li><a href="../index.html#modules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Теми</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+    </ul>
+  </div>
+
+  <div class="page-content">
+    <div class="topic-layout">
+      <div class="topic-main">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="topic-header">
+          <span class="topic-badge">Тема 4.1</span>
+          <h1 class="topic-title">Підпрограми, їх різновиди та способи використання (Процедури. Функції користувача)</h1>
+        </div>
+        <div class="lecture-content">
+          
+<img src="../images/topic-functions.png" alt="Функції">
+
+<h2>1. Поняття підпрограми</h2>
+<p><strong>Підпрограма (функція)</strong> - це іменований блок коду, який виконує певне завдання і може бути викликаний з різних частин програми. Функції дозволяють уникнути дублювання коду та роблять програму структурованою.</p>
+
+<h3>Переваги використання функцій:</h3>
+<ul>
+<li>Уникнення дублювання коду</li>
+<li>Розбиття програми на логічні частини</li>
+<li>Полегшення тестування та налагодження</li>
+<li>Повторне використання коду</li>
+</ul>
+
+<h2>2. Оголошення функцій в C++</h2>
+<p>У C++ функція оголошується наступним чином:</p>
+
+<pre><code>тип_результату ім'я_функції(параметри) {
+    // тіло функції
+    return значення;  // якщо функція не void
+}</code></pre>
+
+<h3>Приклади функцій:</h3>
+<pre><code>// Функція без параметрів і без результату
+void sayHello() {
+    cout << "Привіт, світе!" << endl;
+}
+
+// Функція з параметрами, що повертає значення
+int add(int a, int b) {
+    return a + b;
+}
+
+// Функція з параметрами за замовчуванням
+double power(double base, int exp = 2) {
+    double result = 1;
+    for (int i = 0; i < exp; i++) {
+        result *= base;
+    }
+    return result;
+}</code></pre>
+
+<h2>3. Прототипи функцій</h2>
+<p><strong>Прототип функції</strong> - оголошення функції без тіла, яке дозволяє викликати функцію до її визначення:</p>
+<pre><code>// Прототипи
+int add(int a, int b);
+double calculateArea(double radius);
+
+int main() {
+    int sum = add(5, 3);  // Виклик функції
+    return 0;
+}
+
+// Визначення функції
+int add(int a, int b) {
+    return a + b;
+}</code></pre>
+
+<h2>4. Передача параметрів</h2>
+<table>
+<tr><th>Спосіб</th><th>Синтаксис</th><th>Опис</th></tr>
+<tr><td>За значенням</td><td><code>void f(int x)</code></td><td>Копія значення передається в функцію</td></tr>
+<tr><td>За посиланням</td><td><code>void f(int& x)</code></td><td>Функція працює з оригінальною змінною</td></tr>
+<tr><td>За вказівником</td><td><code>void f(int* x)</code></td><td>Передається адреса змінної</td></tr>
+</table>
+
+<pre><code>// Обмін значень за посиланням
+void swap(int& a, int& b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    int x = 5, y = 10;
+    swap(x, y);  // Тепер x = 10, y = 5
+    return 0;
+}</code></pre>
+
+<h2>5. Перевантаження функцій</h2>
+<p><strong>Перевантаження</strong> - можливість мати кілька функцій з однаковим іменем, але різними параметрами:</p>
+<pre><code>int add(int a, int b) {
+    return a + b;
+}
+
+double add(double a, double b) {
+    return a + b;
+}
+
+string add(string a, string b) {
+    return a + b;
+}</code></pre>
+
+<h2>Контрольні питання</h2>
+<ol>
+<li>Яка різниця між функцією void та функцією, що повертає значення?</li>
+<li>Для чого використовуються прототипи функцій?</li>
+<li>Яка різниця між передачею параметрів за значенням і за посиланням?</li>
+<li>Що таке перевантаження функцій?</li>
+<li>Як задати параметр за замовчуванням?</li>
+</ol>
+        </div>
+        <div class="bottom-nav" id="bottom-nav"></div>
+      </div>
+      <div class="topic-sidebar" id="topic-sidebar"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/code-copy.js"></script>
+  <script>buildBreadcrumb('4.1'); buildSidebar('4.1'); buildBottomNav('4.1');</script>
+</body>
+</html>

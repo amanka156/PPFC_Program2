@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тема 6.3 - Багатовимірні масиви... | C++ Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+        <li><a href="../index.html#modules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Теми</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+    </ul>
+  </div>
+
+  <div class="page-content">
+    <div class="topic-layout">
+      <div class="topic-main">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="topic-header">
+          <span class="topic-badge">Тема 6.3</span>
+          <h1 class="topic-title">Багатовимірні масиви</h1>
+        </div>
+        <div class="lecture-content">
+          
+<h2>1. Поняття багатовимірного масиву</h2>
+<p><strong>Багатовимірний масив</strong> - це масив, елементами якого є інші масиви. Найчастіше використовуються двовимірні масиви (матриці).</p>
+
+<h2>2. Двовимірні масиви (матриці)</h2>
+<pre><code>// Оголошення матриці 3x4
+int matrix[3][4];
+
+// Ініціалізація
+int mat[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+// Доступ до елементів
+cout << mat[0][0] << endl;  // 1
+cout << mat[1][2] << endl;  // 6
+mat[0][1] = 10;             // Зміна елемента
+
+// Введення матриці
+int n, m;
+cin >> n >> m;
+int a[n][m];
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < m; j++) {
+        cin >> a[i][j];
+    }
+}</code></pre>
+
+<h2>3. Операції з матрицями</h2>
+
+<h3>Виведення матриці:</h3>
+<pre><code>void printMatrix(int a[][100], int n, int m) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cout << setw(4) << a[i][j];
+        }
+        cout << endl;
+    }
+}</code></pre>
+
+<h3>Сума елементів головної діагоналі:</h3>
+<pre><code>int diagonalSum(int a[][100], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += a[i][i];
+    }
+    return sum;
+}</code></pre>
+
+<h3>Транспонування матриці:</h3>
+<pre><code>void transpose(int a[][100], int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            swap(a[i][j], a[j][i]);
+        }
+    }
+}</code></pre>
+
+<h2>4. Багатовимірні масиви (3D+)</h2>
+<pre><code>// Тривимірний масив
+int cube[2][3][4];
+
+// Доступ
+cube[0][1][2] = 100;
+
+// Прохід по тривимірному масиву
+for (int i = 0; i < 2; i++) {
+    for (int j = 0; j < 3; j++) {
+        for (int k = 0; k < 4; k++) {
+            cout << cube[i][j][k] << " ";
+        }
+        cout << endl;
+    }
+    cout << "---" << endl;
+}</code></pre>
+
+<h2>Контрольні питання</h2>
+<ol>
+<li>Як оголосити двовимірний масив розміром 5x5?</li>
+<li>Як передати двовимірний масив у функцію?</li>
+<li>Що таке транспонування матриці?</li>
+<li>Як знайти суму елементів побічної діагоналі?</li>
+<li>Чому при передачі 2D масиву треба вказувати другий розмір?</li>
+</ol>
+        </div>
+        <div class="bottom-nav" id="bottom-nav"></div>
+      </div>
+      <div class="topic-sidebar" id="topic-sidebar"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/code-copy.js"></script>
+  <script>buildBreadcrumb('6.3'); buildSidebar('6.3'); buildBottomNav('6.3');</script>
+</body>
+</html>

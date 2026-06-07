@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 8.2 - Масиви покажчиків. Покажчики на функцію | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 8.2</h1>
+<p style="color:var(--text-muted)">Масиви покажчиків. Покажчики на функцію</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Як оголосити масив покажчиків?", "options": ["int* arr[10]", "int (*arr)[10]", "int** arr", "Все"], "correct": 3, "explanation": "Різні синтаксиси для масивів покажчиків."}, {"question": "Як оголосити покажчик на функцію?", "options": ["int (*ptr)(int)", "int *ptr(int)", "int (*ptr)()", "Все"], "correct": 3, "explanation": "int (*ptr)(int) - покажчик на функцію."}, {"question": "Навіщо покажчики на функції?", "options": ["Callback", "Таблиці віртуальних функцій", "Поліморфізм", "Все"], "correct": 3, "explanation": "Використовуються для callbacks тощо."}, {"question": "Як виділити динамічну пам'ять?", "options": ["malloc", "new", "calloc", "Все"], "correct": 3, "explanation": "new в C++, malloc в C."}, {"question": "Різниця delete і delete[] ?", "options": ["Немає", "delete для одного, delete[] для масиву", "delete[] швидше", "delete безпечніше"], "correct": 1, "explanation": "delete[] викликає деструктори для всіх елементів масиву."}, {"question": "Що таке double pointer?", "options": ["Покажчик на покажчик", "Подвійна точність", "Два покажчики", "NULL"], "correct": 0, "explanation": "int** - покажчик на покажчик."}, {"question": "Як викликати функцію через покажчик?", "options": ["ptr()", "(*ptr)()", "ptr->()", "ptr.call()"], "correct": 1, "explanation": "(*ptr)(args) або ptr(args)."}, {"question": "Що таке callback?", "options": ["Функція, передана як аргумент", "Рекурсія", "Вкладена функція", "Статична функція"], "correct": 0, "explanation": "Callback - функція, що передається для виклику пізніше."}, {"question": "Як звільнити пам'ять масиву struct?", "options": ["delete", "delete[]", "free", "malloc"], "correct": 1, "explanation": "delete[] для масивів."}, {"question": "Що таке owning vs non-owning pointer?", "options": ["Власник пам'яті vs посилання", "Типи пам'яті", "Рівні доступу", "Типи покажчиків"], "correct": 0, "explanation": "Owning - відповідає за звільнення, non-owning - просто посилається."}, {"question": "Як створити 2D динамічний масив?", "options": ["new int[m][n]", "new int*[m], потім цикл", "malloc(m*n)", "calloc(m,n)"], "correct": 1, "explanation": "new int*[m]; for(...) ptr[i] = new int[n];"}, {"question": "Що таке function pointer array?", "options": ["Масив функцій", "Масив покажчиків на функції", "Вказівник на масив", "Все"], "correct": 1, "explanation": "Масив вказівників на функції."}, {"question": "Як перетворити char* в string?", "options": ["string s(ptr)", "string s = ptr", "обидва", "не можна"], "correct": 2, "explanation": "string конструктор приймає char*."}, {"question": "Що таке nullptr vs NULL?", "options": ["Однакові", "nullptr типобезпечний", "NULL краще", "nullptr C++11"], "correct": 3, "explanation": "nullptr кращий (типобезпечний, C++11)."}, {"question": "Навіщо const коректність?", "options": ["Безпека", "Документація", "Оптимізація", "Все"], "correct": 3, "explanation": "const допомагає уникнути помилок."}];
+initTest(questions);
+</script>
+</body></html>

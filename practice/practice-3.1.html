@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практика 3.1 - Умовний оператор if-else. Множинний вибі | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+<li><a href="../topics/topic-3.1.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Лекція</a></li>
+<li><a href="../tests/test-3.1.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>Тест</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="practice-container">
+<div class="practice-header">
+<h1>Практичні завдання: Тема 3.1</h1>
+<p style="color:var(--text-muted)">Умовний оператор if-else. Множинний вибір switch</p>
+<span class="practice-badge">10 практичних завдань</span>
+</div>
+
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">1</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Перевірка на парність</div>
+          <div class="exercise-description"><p>Напишіть програму, яка перевіряє, чи число парне чи непарне.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; "Введіть число: ";
+    cin &gt;&gt; n;
+    if (n % 2 == 0)
+        cout &lt;&lt; "Парне" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Непарне" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">2</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Максимум з трьох чисел</div>
+          <div class="exercise-description"><p>Знайдіть максимальне з трьох чисел за допомогою вкладених if.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    int max;
+    if (a &gt; b) {
+        if (a &gt; c) max = a;
+        else max = c;
+    } else {
+        if (b &gt; c) max = b;
+        else max = c;
+    }
+    cout &lt;&lt; "Max: " &lt;&lt; max &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">3</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Калькулятор з switch</div>
+          <div class="exercise-description"><p>Створіть калькулятор, який використовує switch для вибору операції.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double a, b;
+    char op;
+    cout &lt;&lt; "a op b: ";
+    cin &gt;&gt; a &gt;&gt; op &gt;&gt; b;
+    switch (op) {
+        case '+': cout &lt;&lt; a + b; break;
+        case '-': cout &lt;&lt; a - b; break;
+        case '*': cout &lt;&lt; a * b; break;
+        case '/': if (b != 0) cout &lt;&lt; a / b; else cout &lt;&lt; "Error"; break;
+        default: cout &lt;&lt; "Unknown op";
+    }
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">4</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Визначення знаку числа</div>
+          <div class="exercise-description"><p>Напишіть програму, яка визначає знак числа (позитивне, негативне, нуль).</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    if (n &gt; 0) cout &lt;&lt; "Positive";
+    else if (n &lt; 0) cout &lt;&lt; "Negative";
+    else cout &lt;&lt; "Zero";
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">5</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Перевірка року на високосність</div>
+          <div class="exercise-description"><p>Визначте, чи є рік високосним (ділиться на 4, але не на 100, або на 400).</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int year;
+    cin &gt;&gt; year;
+    if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+        cout &lt;&lt; "Leap year";
+    else
+        cout &lt;&lt; "Not leap year";
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">6</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Категорія віку</div>
+          <div class="exercise-description"><p>Визначте категорію віку: дитина (0-12), підліток (13-19), дорослий (20-64), пенсіонер (65+).</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;
+    cin &gt;&gt; age;
+    if (age &lt;= 12) cout &lt;&lt; "Child";
+    else if (age &lt;= 19) cout &lt;&lt; "Teen";
+    else if (age &lt;= 64) cout &lt;&lt; "Adult";
+    else cout &lt;&lt; "Senior";
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">7</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Прості логічні операції</div>
+          <div class="exercise-description"><p>Перевірте, чи число знаходиться в діапазоні [10, 20] за допомогою &&.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x;
+    cin &gt;&gt; x;
+    if (x &gt;= 10 && x &lt;= 20)
+        cout &lt;&lt; "In range";
+    else
+        cout &lt;&lt; "Out of range";
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">8</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Тернарний оператор</div>
+          <div class="exercise-description"><p>Використайте тернарний оператор для визначення більшого з двох чисел.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    int max = (a &gt; b) ? a : b;
+    cout &lt;&lt; "Max: " &lt;&lt; max &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">9</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">Меню користувача</div>
+          <div class="exercise-description"><p>Створіть текстове меню з використанням switch для вибору опцій.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int choice;
+    cout &lt;&lt; "1. Start 2. Settings 3. Exit: ";
+    cin &gt;&gt; choice;
+    switch (choice) {
+        case 1: cout &lt;&lt; "Starting..."; break;
+        case 2: cout &lt;&lt; "Settings..."; break;
+        case 3: cout &lt;&lt; "Exiting..."; break;
+        default: cout &lt;&lt; "Invalid";
+    }
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">10</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">Вкладені умови</div>
+          <div class="exercise-description"><p>Напишіть програму, яка визначає квадрант точки (x, y) на координатній площині.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x, y;
+    cin &gt;&gt; x &gt;&gt; y;
+    if (x &gt; 0 && y &gt; 0) cout &lt;&lt; "I quadrant";
+    else if (x &lt; 0 && y &gt; 0) cout &lt;&lt; "II quadrant";
+    else if (x &lt; 0 && y &lt; 0) cout &lt;&lt; "III quadrant";
+    else if (x &gt; 0 && y &lt; 0) cout &lt;&lt; "IV quadrant";
+    else cout &lt;&lt; "On axis";
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/code-copy.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+function toggleSolution(btn) {
+  const content = btn.nextElementSibling;
+  if (content && content.classList.contains('solution-content')) {
+    content.classList.toggle('show');
+    btn.textContent = content.classList.contains('show') ? 'Приховати розв'язок' : 'Показати розв'язок';
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тема 8.2 - Масиви покажчиків. Покажчики на функцію... | C++ Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+        <li><a href="../index.html#modules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Теми</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+    </ul>
+  </div>
+
+  <div class="page-content">
+    <div class="topic-layout">
+      <div class="topic-main">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="topic-header">
+          <span class="topic-badge">Тема 8.2</span>
+          <h1 class="topic-title">Масиви покажчиків. Покажчики на функцію</h1>
+        </div>
+        <div class="lecture-content">
+          
+<h2>1. Масиви покажчиків</h2>
+<p><strong>Масив покажчиків</strong> - це масив, елементами якого є покажники. Зазвичай використовується для зберігання набору рядків або адрес об'єктів.</p>
+
+<pre><code>// Масив покажників на рядки
+const char* days[] = {
+    "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday", "Saturday", "Sunday"
+};
+
+for (int i = 0; i < 7; i++) {
+    cout << days[i] << endl;
+}
+
+// Масив покажників на int
+int a = 10, b = 20, c = 30;
+int* ptrs[] = {&a, &b, &c};
+
+cout << *ptrs[0] << endl;  // 10
+cout << *ptrs[1] << endl;  // 20
+cout << *ptrs[2] << endl;  // 30</code></pre>
+
+<h2>2. Покажник на функцію</h2>
+<p><strong>Покажник на функцію</strong> зберігає адресу функції і дозволяє викликати її через цей покажник.</p>
+
+<pre><code>// Оголошення типу покажчика на функцію
+int (*funcPtr)(int, int);
+
+// Функції
+int add(int a, int b) { return a + b; }
+int multiply(int a, int b) { return a * b; }
+
+int main() {
+    funcPtr = add;  // Присвоєння адреси функції
+    cout << funcPtr(3, 4) << endl;  // 7
+
+    funcPtr = multiply;
+    cout << funcPtr(3, 4) << endl;  // 12
+
+    return 0;
+}</code></pre>
+
+<h2>3. Масив покажчиків на функції</h2>
+<pre><code>int add(int a, int b) { return a + b; }
+int subtract(int a, int b) { return a - b; }
+int multiply(int a, int b) { return a * b; }
+int divide(int a, int b) { return b != 0 ? a / b : 0; }
+
+int main() {
+    // Масив покажчиків на функції
+    int (*operations[])(int, int) = {add, subtract, multiply, divide};
+
+    int choice, a = 10, b = 5;
+    cout << "0-Додавання 1-Віднімання 2-Множення 3-Ділення: ";
+    cin >> choice;
+
+    if (choice >= 0 && choice < 4) {
+        cout << "Результат: " << operations[choice](a, b) << endl;
+    }
+
+    return 0;
+}</code></pre>
+
+<h2>4. Покажники та динамічна пам'ять</h2>
+<pre><code>// Виділення пам'яті
+int* ptr = new int;       // Виділення пам'яті для одного int
+*ptr = 100;
+
+int* arr = new int[10];   // Виділення масиву
+for (int i = 0; i < 10; i++) {
+    arr[i] = i * 10;
+}
+
+// Звільнення пам'яті
+delete ptr;       // Звільнення одного елемента
+delete[] arr;     // Звільнення масиву</code></pre>
+
+<h2>Контрольні питання</h2>
+<ol>
+<li>Як оголосити масив покажчиків?</li>
+<li>Як оголосити покажчик на функцію?</li>
+<li>Для чого використовуються покажники на функції?</li>
+<li>Як виділити та звільнити динамічну пам'ять?</li>
+<li>Яка різниця між delete і delete[]?</li>
+</ol>
+        </div>
+        <div class="bottom-nav" id="bottom-nav"></div>
+      </div>
+      <div class="topic-sidebar" id="topic-sidebar"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/code-copy.js"></script>
+  <script>buildBreadcrumb('8.2'); buildSidebar('8.2'); buildBottomNav('8.2');</script>
+</body>
+</html>

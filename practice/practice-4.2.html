@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практика 4.2 - Структура програм. Глобальні та локальні | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+<li><a href="../topics/topic-4.2.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Лекція</a></li>
+<li><a href="../tests/test-4.2.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>Тест</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="practice-container">
+<div class="practice-header">
+<h1>Практичні завдання: Тема 4.2</h1>
+<p style="color:var(--text-muted)">Структура програм. Глобальні та локальні змінні</p>
+<span class="practice-badge">10 практичних завдань</span>
+</div>
+
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">1</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Область видимості</div>
+          <div class="exercise-description"><p>Продемонструйте різницю між локальними і глобальними змінними.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int x = 100;  // global
+void func() {
+    int x = 50;  // local
+    cout &lt;&lt; "local x = " &lt;&lt; x &lt;&lt; endl;
+    cout &lt;&lt; "global x = " &lt;&lt; ::x &lt;&lt; endl;
+}
+int main() {
+    func();
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">2</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Статичні змінні</div>
+          <div class="exercise-description"><p>Продемонструйте роботу static змінної у функції.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+void counter() {
+    static int count = 0;
+    count++;
+    cout &lt;&lt; "Call " &lt;&lt; count &lt;&lt; endl;
+}
+int main() {
+    counter();
+    counter();
+    counter();
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">3</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">const коректність</div>
+          <div class="exercise-description"><p>Використайте const параметри для захисту від змін.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+void print(const int arr[], int n) {
+    // arr[0] = 5; // Error!
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+}
+int main() {
+    int a[] = {1, 2, 3};
+    print(a, 3);
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">4</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Змінні в блоках</div>
+          <div class="exercise-description"><p>Продемонструйте видимість змінних у вкладених блоках.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 1;
+    {
+        int a = 2;
+        {
+            int a = 3;
+            cout &lt;&lt; a &lt;&lt; endl;  // 3
+        }
+        cout &lt;&lt; a &lt;&lt; endl;  // 2
+    }
+    cout &lt;&lt; a &lt;&lt; endl;  // 1
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">5</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">extern змінна</div>
+          <div class="exercise-description"><p>Створіть програму з extern змінною у двох файлах.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>// file1.cpp
+int global_var = 42;
+
+// file2.cpp
+#include &lt;iostream&gt;
+extern int global_var;
+int main() {
+    std::cout &lt;&lt; global_var &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">6</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">volatile змінна</div>
+          <div class="exercise-description"><p>Покажіть використання volatile для змінних, що можуть змінитися поза програмою.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+volatile int sensor_value = 0;
+
+void check_sensor() {
+    while (sensor_value &lt; 100) {
+        // wait
+    }
+    cout &lt;&lt; "Threshold reached!" &lt;&lt; endl;
+}
+int main() {
+    // simulate external change
+    sensor_value = 150;
+    check_sensor();
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">7</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">register підказка</div>
+          <div class="exercise-description"><p>Покажіть використання register (хоча сучасні компілятори ігнорують його).</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    register int counter = 0;
+    for (int i = 0; i &lt; 1000000; i++)
+        counter++;
+    cout &lt;&lt; "Counter: " &lt;&lt; counter &lt;&lt; endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">8</span>
+            <span class="exercise-difficulty difficulty-easy">Легке</span>
+          </div>
+          <div class="exercise-title">Глобальний масив</div>
+          <div class="exercise-description"><p>Створіть глобальний масив і функції для його обробки.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+const int SIZE = 100;
+int arr[SIZE];
+int count = 0;
+
+void add(int value) {
+    if (count &lt; SIZE)
+        arr[count++] = value;
+}
+int main() {
+    add(10); add(20); add(30);
+    for (int i = 0; i &lt; count; i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">9</span>
+            <span class="exercise-difficulty difficulty-medium">Середнє</span>
+          </div>
+          <div class="exercise-title">namespace створення</div>
+          <div class="exercise-description"><p>Створіть власний namespace Math і Geometry.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+namespace Math {
+    double pi = 3.14159;
+    double e = 2.71828;
+}
+namespace Geometry {
+    double circleArea(double r) {
+        return Math::pi * r * r;
+    }
+}
+int main() {
+    std::cout &lt;&lt; Geometry::circleArea(5) &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <span class="exercise-number">10</span>
+            <span class="exercise-difficulty difficulty-hard">Складне</span>
+          </div>
+          <div class="exercise-title">Безіменний namespace</div>
+          <div class="exercise-description"><p>Використайте безіменний namespace для обмеження видимості.</p></div>
+          <button class="solution-toggle" onclick="toggleSolution(this)">Показати розв'язок</button>
+          <div class="solution-content">
+            <pre><code>#include &lt;iostream&gt;
+namespace {
+    int internal_var = 42;  // only visible in this file
+    void helper() {
+        std::cout &lt;&lt; "Helper: " &lt;&lt; internal_var &lt;&lt; std::endl;
+    }
+}
+int main() {
+    helper();
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/code-copy.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+function toggleSolution(btn) {
+  const content = btn.nextElementSibling;
+  if (content && content.classList.contains('solution-content')) {
+    content.classList.toggle('show');
+    btn.textContent = content.classList.contains('show') ? 'Приховати розв'язок' : 'Показати розв'язок';
+  }
+}
+</script>
+</body></html>

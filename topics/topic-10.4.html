@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тема 10.4 - Графи... | C++ Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+        <li><a href="../index.html#modules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Теми</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+    </ul>
+  </div>
+
+  <div class="page-content">
+    <div class="topic-layout">
+      <div class="topic-main">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="topic-header">
+          <span class="topic-badge">Тема 10.4</span>
+          <h1 class="topic-title">Графи</h1>
+        </div>
+        <div class="lecture-content">
+          
+<h2>1. Поняття графа</h2>
+<p><strong>Граф</strong> - це нелінійна структура даних, що складається з <strong>вершин</strong> (вузлів) та <strong>ребер</strong> (зв'язків між вершинами). Графи використовуються для моделювання мереж, карт, залежностей тощо.</p>
+
+<h3>Типи графів:</h3>
+<ul>
+<li><strong>Орієнтований</strong> - ребра мають напрямок</li>
+<li><strong>Неорієнтований</strong> - ребра без напрямку</li>
+<li><strong>Зважений</strong> - ребра мають вагу</li>
+</ul>
+
+<h2>2. Представлення графів</h2>
+
+<h3>Матриця суміжності:</h3>
+<pre><code>const int V = 5;  // Кількість вершин
+int adjMatrix[V][V] = {0};
+
+// Додавання ребра (неорієнтований граф)
+void addEdge(int u, int v) {
+    adjMatrix[u][v] = 1;
+    adjMatrix[v][u] = 1;
+}
+
+// Додавання зваженого ребра
+void addWeightedEdge(int u, int v, int weight) {
+    adjMatrix[u][v] = weight;
+    adjMatrix[v][u] = weight;
+}</code></pre>
+
+<h3>Список суміжності:</h3>
+<pre><code>#include &lt;vector&gt;
+#include &lt;list&gt;
+
+vector&lt;list&lt;int&gt;&gt; adjList(V);
+
+void addEdgeList(int u, int v) {
+    adjList[u].push_back(v);
+    adjList[v].push_back(u);  // Для неорієнтованого графа
+}</code></pre>
+
+<h2>3. Обхід графа</h2>
+
+<h3>BFS (Пошук у ширину):</h3>
+<pre><code>#include &lt;queue&gt;
+
+void BFS(int start, int adj[][V], int V) {
+    bool visited[V] = {false};
+    queue&lt;int&gt; q;
+
+    visited[start] = true;
+    q.push(start);
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        cout << u << " ";
+
+        for (int v = 0; v < V; v++) {
+            if (adj[u][v] && !visited[v]) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+}</code></pre>
+
+<h3>DFS (Пошук у глибину):</h3>
+<pre><code>void DFSUtil(int u, int adj[][V], bool visited[], int V) {
+    visited[u] = true;
+    cout << u << " ";
+
+    for (int v = 0; v < V; v++) {
+        if (adj[u][v] && !visited[v]) {
+            DFSUtil(v, adj, visited, V);
+        }
+    }
+}
+
+void DFS(int start, int adj[][V], int V) {
+    bool visited[V] = {false};
+    DFSUtil(start, adj, visited, V);
+}</code></pre>
+
+<h2>4. Приклад використання графа</h2>
+<pre><code>int main() {
+    int V = 5;
+    int graph[V][V] = {0};
+
+    // Створення графа
+    addEdge(graph, 0, 1, V);
+    addEdge(graph, 0, 2, V);
+    addEdge(graph, 1, 3, V);
+    addEdge(graph, 1, 4, V);
+    addEdge(graph, 2, 4, V);
+
+    cout << "BFS з вершини 0: ";
+    BFS(0, graph, V);  // 0 1 2 3 4
+
+    cout << "
+DFS з вершини 0: ";
+    DFS(0, graph, V);  // 0 1 3 4 2
+
+    return 0;
+}</code></pre>
+
+<h2>Контрольні питання</h2>
+<ol>
+<li>Що таке граф і з чого він складається?</li>
+<li>Яка різниця між орієнтованим і неорієнтованим графом?</li>
+<li>Як представити граф у програмі?</li>
+<li>Яка різниця між BFS і DFS?</li>
+<li>Де використовуються графи в реальному житті?</li>
+</ol>
+        </div>
+        <div class="bottom-nav" id="bottom-nav"></div>
+      </div>
+      <div class="topic-sidebar" id="topic-sidebar"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/code-copy.js"></script>
+  <script>buildBreadcrumb('10.4'); buildSidebar('10.4'); buildBottomNav('10.4');</script>
+</body>
+</html>

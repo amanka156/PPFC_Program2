@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 9.2 - Створення файлу послідовного доступу | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 9.2</h1>
+<p style="color:var(--text-muted)">Створення файлу послідовного доступу</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Що таке послідовний доступ?", "options": ["Довільний", "Один за одним", "Прямий", "Індексований"], "correct": 1, "explanation": "Послідовний - записи читаються один за одним."}, {"question": "Як записати структуру у файл?", "options": ["write(reinterpret_cast...)", "<<", "fwrite", "Все"], "correct": 3, "explanation": "write() бінарний запис."}, {"question": "Як прочитати структуру з файлу?", "options": ["read(reinterpret_cast...)", ">>", "fread", "Все"], "correct": 3, "explanation": "read() бінарне читання."}, {"question": "Як додати запис в кінець?", "options": ["ios::app", "seekp(0, ios::end)", "Обидва", "ios::in"], "correct": 2, "explanation": "app або seekp в кінець."}, {"question": "Яка функція для запису блоку?", "options": ["write()", "put()", "<<", "print()"], "correct": 0, "explanation": "ostream::write() для блоків."}, {"question": "Що таке reinterpret_cast?", "options": ["Перетворення типів", "Небезпечне приведення", "Для покажчиків", "Все"], "correct": 3, "explanation": " reinterpret_cast для низькорівневого приведення."}, {"question": "Як перевірити успішність читання?", "options": ["if (file.read(...))", "if (file)", "if (!file.fail())", "Все"], "correct": 3, "explanation": "Перевірка стану потоку."}, {"question": "Як записати масив структур?", "options": ["Цикл write", "один write", "Обидва", "fwrite"], "correct": 2, "explanation": "Можна записати за один write якщо масив не POD."}, {"question": "Що таке padding у структурі?", "options": ["Вирівнювання", "Зайві байти", "Розмір", "Все"], "correct": 3, "explanation": "Компілятор додає байти для вирівнювання."}, {"question": "Навіщо #pragma pack?", "options": ["Керування вирівнюванням", "Зменшення розміру", "Сумісність", "Все"], "correct": 3, "explanation": "pack(1) прибирає padding."}, {"question": "Як додати запис після 5-го?", "options": ["Послідовно читати/писати", "Довільний доступ", "Неможливо", "Тільки в кінець"], "correct": 0, "explanation": "Послідовно дійти до потрібної позиції."}, {"question": "Як оновити запис?", "options": ["Знайти позицію і перезаписати", "Видалити і додати", "Створити новий файл", "Все"], "correct": 0, "explanation": "seekp + write для оновлення."}, {"question": "Що таке record-based файл?", "options": ["Файл з фіксованими записами", "Текстовий файл", "Бінарний файл", "Все"], "correct": 0, "explanation": "Файл з записами фіксованого розміру."}, {"question": "Чому sizeof важливо для файлів?", "options": ["Розмір запису", "Позиціонування", "Обидва", "Не важливо"], "correct": 2, "explanation": "sizeof визначає розмір запису для позиціонування."}, {"question": "Як підрахувати кількість записів?", "options": ["file_size / sizeof(Record)", "Лічильник", "Цикл", "Все"], "correct": 3, "explanation": "Розмір файлу поділити на розмір запису."}];
+initTest(questions);
+</script>
+</body></html>

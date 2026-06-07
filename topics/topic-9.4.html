@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тема 9.4 - Робота з двійковими файлами... | C++ Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+        <li><a href="../index.html#modules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Теми</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+    </ul>
+  </div>
+
+  <div class="page-content">
+    <div class="topic-layout">
+      <div class="topic-main">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="topic-header">
+          <span class="topic-badge">Тема 9.4</span>
+          <h1 class="topic-title">Робота з двійковими файлами</h1>
+        </div>
+        <div class="lecture-content">
+          
+<h2>1. Двійкові файли</h2>
+<p><strong>Двійковий файл</strong> зберігає дані у вигляді послідовності байтів у тому форматі, в якому вони представлені в пам'яті комп'ютера. На відміну від текстових файлів, дані зберігаються в компактній формі.</p>
+
+<h2>2. Режимios::binary</h2>
+<p>При відкритті файлу в двійковому режимі дані читаються і записуються без будь-яких перетворень:</p>
+<pre><code>fstream file("data.bin", ios::binary | ios::out);
+ifstream inFile("data.bin", ios::binary);</code></pre>
+
+<h2>3. Запис і читання у двійковому режимі</h2>
+<pre><code>#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Запис масиву чисел
+    int numbers[] = {10, 20, 30, 40, 50};
+    ofstream outFile("numbers.bin", ios::binary);
+    outFile.write(reinterpret_cast&lt;char*&gt;(numbers), sizeof(numbers));
+    outFile.close();
+
+    // Читання масиву чисел
+    int readNums[5];
+    ifstream inFile("numbers.bin", ios::binary);
+    inFile.read(reinterpret_cast&lt;char*&gt;(readNums), sizeof(readNums));
+    inFile.close();
+
+    for (int i = 0; i < 5; i++) {
+        cout << readNums[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}</code></pre>
+
+<h2>4. Робота зі структурами</h2>
+<pre><code>struct Product {
+    int code;
+    char name[50];
+    double price;
+    int quantity;
+};
+
+void saveProduct(const char* filename, const Product& p) {
+    ofstream file(filename, ios::binary | ios::app);
+    file.write(reinterpret_cast&lt;const char*&gt;(&p), sizeof(Product));
+    file.close();
+}
+
+void showAllProducts(const char* filename) {
+    ifstream file(filename, ios::binary);
+    Product p;
+    while (file.read(reinterpret_cast&lt;char*&gt;(&p), sizeof(Product))) {
+        cout << "Код: " << p.code << ", Назва: " << p.name
+             << ", Ціна: " << p.price << ", К-ть: " << p.quantity << endl;
+    }
+    file.close();
+}</code></pre>
+
+<h2>5. Розмір файлу та кількість записів</h2>
+<pre><code>int getRecordCount(const char* filename, int recordSize) {
+    ifstream file(filename, ios::binary | ios::ate);
+    if (!file) return 0;
+    streampos size = file.tellg();
+    file.close();
+    return size / recordSize;
+}
+
+// Використання
+int count = getRecordCount("products.bin", sizeof(Product));
+cout << "Кількість записів: " << count << endl;</code></pre>
+
+<h2>Контрольні питання</h2>
+<ol>
+<li>Чим двійковий файл відрізняється від текстового?</li>
+<li>Як відкрити файл у двійковому режимі?</li>
+<li>Які функції використовуються для запису/читання блоків даних?</li>
+<li>Як визначити кількість записів у двійковому файлі?</li>
+<li>Чому дані зберігаються компактніше у двійковому форматі?</li>
+</ol>
+        </div>
+        <div class="bottom-nav" id="bottom-nav"></div>
+      </div>
+      <div class="topic-sidebar" id="topic-sidebar"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/code-copy.js"></script>
+  <script>buildBreadcrumb('9.4'); buildSidebar('9.4'); buildBottomNav('9.4');</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 5.1 - Алгоритми і величини. Лінійні алгоритми | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 5.1</h1>
+<p style="color:var(--text-muted)">Алгоритми і величини. Лінійні алгоритми</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Що таке лінійний алгоритм?", "options": ["З циклами", "Послідовне виконання", "З умовами", "З функціями"], "correct": 1, "explanation": "Лінійний алгоритм - послідовне виконання команд."}, {"question": "Які властивості алгоритму?", "options": ["3", "4", "5", "6"], "correct": 3, "explanation": "6 властивостей: дискретність, визначеність, масовість, скінченність, результативність, ефективність."}, {"question": "Типи величин?", "options": ["Тільки змінні", "Константи і змінні", "Тільки константи", "Масиви"], "correct": 1, "explanation": "Величини: константи (значення не змінюється) і змінні."}, {"question": "Що таке блок-схема?", "options": ["Програма", "Графічне представлення", "Текст", "Функція"], "correct": 1, "explanation": "Блок-схема графічно представляє алгоритм."}, {"question": "Який символ для вводу/виводу?", "options": ["Прямокутник", "Овал", "Паралелограм", "Ромб"], "correct": 2, "explanation": "Паралелограм - ввід/вивід."}, {"question": "Що таке псевдокод?", "options": ["Код на C++", "Природна мова + структура коду", "Машинний код", "Блок-схема"], "correct": 1, "explanation": "Псевдокод поєднує природну мову і структуру програми."}, {"question": "Який тип алгоритму: рецепт приготування?", "options": ["Розгалужений", "Циклічний", "Лінійний", "Рекурсивний"], "correct": 2, "explanation": "Рецепт - послідовність кроків (лінійний)."}, {"question": "Що таке константа?", "options": ["Змінна", "Незмінне значення", "Функція", "Тип"], "correct": 1, "explanation": "Константа має фіксоване значення."}, {"question": "Як позначається початок/кінець у блок-схемі?", "options": ["Прямокутник", "Овал", "Ромб", "Коло"], "correct": 1, "explanation": "Овал - початок/кінець."}, {"question": "Що таке формульно-словесний спосіб?", "options": ["Тільки формули", "Тільки слова", "Формули + слова", "Блок-схема"], "correct": 2, "explanation": "Поєднання математичних формул і тексту."}, {"question": "Що таке дискретність?", "options": ["Неперервність", "Розбиття на кроки", "Скінченність", "Масовість"], "correct": 1, "explanation": "Дискретність - розбиття алгоритму на окремі кроки."}, {"question": "Що таке масовість?", "options": ["Багато кроків", "Придатний для класу задач", "Швидкість", "Розмір"], "correct": 1, "explanation": "Масовість - придатність для класу однотипних задач."}, {"question": "Що таке скінченність?", "options": ["Скінченна кількість кроків", "Безкінечний цикл", "Обмежена пам'ять", "Обмежений час"], "correct": 0, "explanation": "Алгоритм має завершитися за скінченну кількість кроків."}, {"question": "Що таке ефективність?", "options": ["Швидкість", "Мінімальні ресурси", "Оптимальність", "Все перелічене"], "correct": 3, "explanation": "Ефективність включає час і ресурси."}, {"question": "Що таке структурограма?", "options": ["Блок-схема", "Дракон-схема", "Псевдокод", "Граф"], "correct": 1, "explanation": "Структурограма (дракон-схема) - альтернатива блок-схемам."}];
+initTest(questions);
+</script>
+</body></html>

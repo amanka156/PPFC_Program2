@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тема 6.1 - Одновимірні масиви... | C++ Academy</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+      <ul class="navbar-links">
+        <li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+        <li><a href="../index.html#modules"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>Теми</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu-links">
+      <li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+    </ul>
+  </div>
+
+  <div class="page-content">
+    <div class="topic-layout">
+      <div class="topic-main">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="topic-header">
+          <span class="topic-badge">Тема 6.1</span>
+          <h1 class="topic-title">Одновимірні масиви</h1>
+        </div>
+        <div class="lecture-content">
+          
+<img src="../images/topic-arrays.png" alt="Одновимірні масиви">
+
+<h2>1. Поняття масиву</h2>
+<p><strong>Масив</strong> - це структура даних, яка зберігає набір елементів одного типу під одним іменем. Елементи масиву розташовані в пам'яті послідовно і мають індекси, які починаються з 0.</p>
+
+<h2>2. Оголошення та ініціалізація масиву</h2>
+<pre><code>// Оголошення масиву з 5 елементів
+int arr[5];
+
+// Оголошення з ініціалізацією
+int numbers[] = {10, 20, 30, 40, 50};
+
+// Явне вказання розміру
+int values[5] = {1, 2, 3, 4, 5};
+
+// Часткова ініціалізація (решта - нулі)
+int partial[5] = {1, 2};  // {1, 2, 0, 0, 0}
+
+// Ініціалізація нулями
+int zeros[10] = {};</code></pre>
+
+<h2>3. Доступ до елементів масиву</h2>
+<pre><code>int arr[] = {10, 20, 30, 40, 50};
+
+cout << arr[0] << endl;  // 10 (перший елемент)
+cout << arr[2] << endl;  // 30 (третій елемент)
+
+arr[1] = 25;  // Зміна значення елемента
+
+// Введення масиву з клавіатури
+int n;
+cout << "Введіть розмір масиву: ";
+cin >> n;
+int arr[n];
+for (int i = 0; i < n; i++) {
+    cout << "arr[" << i << "] = ";
+    cin >> arr[i];
+}</code></pre>
+
+<h2>4. Алгоритми роботи з масивами</h2>
+
+<h3>Пошук максимального елемента:</h3>
+<pre><code>int findMax(int arr[], int n) {
+    int maxVal = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > maxVal) {
+            maxVal = arr[i];
+        }
+    }
+    return maxVal;
+}</code></pre>
+
+<h3>Обчислення суми елементів:</h3>
+<pre><code>int sumArray(int arr[], int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += arr[i];
+    }
+    return sum;
+}</code></pre>
+
+<h3>Сортування бульбашкою:</h3>
+<pre><code>void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                // Обмін елементів
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}</code></pre>
+
+<h2>5. Передача масивів у функції</h2>
+<pre><code>// Масив передається як вказівник
+void printArray(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+// Альтернативний синтаксис
+void process(int* arr, int n) {
+    // arr[i] еквівалентне *(arr + i)
+}</code></pre>
+
+<h2>Контрольні питання</h2>
+<ol>
+<li>З якого числа починається індексація масивів в C++?</li>
+<li>Як знайти кількість елементів у масиві?</li>
+<li>Що станеться при доступі до arr[-1] або arr[n]?</li>
+<li>Як передати масив у функцію?</li>
+<li>Яка складність алгоритму сортування бульбашкою?</li>
+</ol>
+        </div>
+        <div class="bottom-nav" id="bottom-nav"></div>
+      </div>
+      <div class="topic-sidebar" id="topic-sidebar"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">C++ Academy</div>
+      <div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+    </div>
+  </footer>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/code-copy.js"></script>
+  <script>buildBreadcrumb('6.1'); buildSidebar('6.1'); buildBottomNav('6.1');</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест 2.3 - Арифметичні вирази. Формати для виводу д | C++ Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="navbar"><div class="navbar-container">
+<a href="../index.html" class="navbar-brand">C++ <span>Academy</span></a>
+<ul class="navbar-links">
+<li><a href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul>
+<button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+</div></nav>
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu"><ul class="mobile-menu-links">
+<li><a href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Головна</a></li>
+</ul></div>
+<div class="page-content">
+<div class="test-container">
+<div class="test-header">
+<h1>Тест: Тема 2.3</h1>
+<p style="color:var(--text-muted)">Арифметичні вирази. Формати для виводу даних</p>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<p id="progress-text" style="text-align:center;color:var(--text-muted);font-size:14px">Питання 0 з 15</p>
+</div>
+<div id="test-container"></div>
+<div id="results-container"></div>
+</div></div>
+<footer class="footer"><div class="footer-content">
+<div class="footer-brand">C++ Academy</div>
+<div class="footer-copy">&copy; C++ Academy. Навчальний курс з програмування.</div>
+</div></footer>
+<script src="../js/navigation.js"></script>
+<script src="../js/tests.js"></script>
+<script>
+const questions = [{"question": "Яка різниця між ++a і a++?", "options": ["Немає", "Префікс vs постфікс", "Збільшення vs зменшення", "Типи даних"], "correct": 1, "explanation": "++a - префіксний, a++ - постфіксний інкремент."}, {"question": "Результат 17 / 5 в C++?", "options": ["3.4", "3", "4", "2"], "correct": 1, "explanation": "17/5 = 3 (цілочисельне ділення)."}, {"question": "Для чого setprecision?", "options": ["Ширина поля", "Кількість знаків після коми", "Заповнення", "Вирівнювання"], "correct": 1, "explanation": "setprecision встановлює точність."}, {"question": "Як вивести число у hex?", "options": ["dec", "hex", "oct", "bin"], "correct": 1, "explanation": "cout << hex << num;"}, {"question": "Чим endl відрізняється від '\\n'?", "options": ["Нічим", "endl скидає буфер", "endl швидше", "endl коротше"], "correct": 1, "explanation": "endl додає новий рядок і скидає буфер."}, {"question": "Що робить setw(n)?", "options": ["Точність", "Ширина поля", "Система числення", "Заповнення"], "correct": 1, "explanation": "setw(n) встановлює ширину поля."}, {"question": "Результат 5 % 3?", "options": ["1", "2", "0", "5"], "correct": 1, "explanation": "5 % 3 = 2 (остача)."}, {"question": "Яка бібліотека для маніпуляторів?", "options": ["iostream", "iomanip", "cmath", "cstdlib"], "correct": 1, "explanation": "<iomanip> містить маніпулятори форматування."}, {"question": "Що робить fixed?", "options": ["Фіксована точка", "Експоненціальна", "Округлення", "Відсотки"], "correct": 0, "explanation": "fixed встановлює фіксовану точку."}, {"question": "Що таке арифметичний вираз?", "options": ["Текст", "Операнди та оператори", "Функція", "Змінна"], "correct": 1, "explanation": "Вираз складається з операндів і операторів."}, {"question": "Результат 7 / 2.0?", "options": ["3", "3.5", "4", "2"], "correct": 1, "explanation": "Якщо один операнд double, результат double."}, {"question": "Що робить left?", "options": ["Вирівнює вліво", "Вирівнює вправо", "Зсуває", "Повертає"], "correct": 0, "explanation": "left вирівнює текст вліво."}, {"question": "Який пріоритет у * і +?", "options": ["+ вищий", "* вищий", "Однаковий", "Залежить"], "correct": 1, "explanation": "* має вищий пріоритет за +."}, {"question": "Що таке операнд?", "options": ["Оператор", "Дане", "Результат", "Функція"], "correct": 1, "explanation": "Операнд - дане, над яким виконується операція."}, {"question": "Що робить setfill('0')?", "options": ["Встановлює точність", "Встановлює символ заповнення", "Встановлює ширину", "Встановлює базу"], "correct": 1, "explanation": "setfill встановлює символ заповнення."}];
+initTest(questions);
+</script>
+</body></html>
